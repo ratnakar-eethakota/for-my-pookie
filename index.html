@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Pookie ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #fce4ec; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: 'Nunito', sans-serif; text-align: center; overflow: hidden; }
+        .card { background: rgba(255, 255, 255, 0.7); padding: 40px; border-radius: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); max-width: 400px; width: 90%; border: 5px solid #ff8fab; position: relative; }
+        .heart-bg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: -1; font-size: 300px; color: #ffc2d1; opacity: 0.5; }
+        img { width: 200px; height: 200px; object-fit: contain; margin-bottom: 20px; }
+        h1 { color: #d81b60; font-size: 24px; margin-bottom: 30px; }
+        .btn-container { display: flex; justify-content: center; gap: 20px; }
+        button { padding: 10px 25px; font-size: 18px; border: none; border-radius: 15px; cursor: pointer; font-family: 'Fredoka One', cursive; transition: transform 0.2s; }
+        .yes-btn { background-color: #4caf50; color: white; }
+        .no-btn { background-color: #f44336; color: white; }
+        .next-btn { background-color: #ff8fab; color: white; }
+        button:hover { transform: scale(1.1); }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg"></div>
+
+    <div class="card" id="main-card">
+        <img id="display-image" src="milk-and-mocha-dance.gif" alt="Cute Bear">
+        <h1 id="display-text">Ready for 7 days of love?</h1>
+        
+        <div id="start-btns" class="btn-container">
+            <button class="yes-btn" onclick="nextPage()">YES</button>
+            <button class="no-btn" onclick="showNo()">NO</button>
+        </div>
+
+        <div id="action-btns" class="btn-container hidden">
+            <button class="next-btn" onclick="nextPage()">CLICK ME</button>
+        </div>
+
+        <div id="final-btns" class="btn-container hidden">
+            <button class="yes-btn" onclick="sendResponse('YES')">YES</button>
+            <button class="no-btn" onclick="sendResponse('NO')">NO</button>
+        </div>
+
+        <div id="no-screen" class="btn-container hidden">
+            <button class="no-btn" onclick="reset()">TRY AGAIN</button>
+        </div>
+    </div>
+
+    <script>
+        // PASTE YOUR FORMSPREE LINK HERE
+        const FORM_ENDPOINT = "https://formspree.io/f/xbdkpdqj"; 
+
+        let currentPage = 0;
+        const images = [
+            "milk-and-mocha-dance.gif",
+            "mocha-bear-holding bouquet.gif",
+            "proposing.gif",
+            "chocolate.gif",
+            "I Love You Luv GIF.gif",
+            "Hugging Hug GIF.gif",
+            "milk-and-mocha-bear-blow-kiss.gif",
+            "Milk And Mocha Love GIF.gif"
+        ];
+
+        const text = [
+            "Ready for 7 days of love?",
+            "Phool for my fool <br> HAPPY ROSE DAY",
+            "Will you be mine? <br> HAPPY PROPOSE DAY",
+            "I ate ur chocolate otw <br> HAPPY CHOCOLATE DAY",
+            "I promise to stay by ur side <br> HAPPY PROMISE DAY",
+            "Virtual hug for ya! <br> HAPPY HUG DAY",
+            "You wear my kisses better than me <br> HAPPY KISS DAY",
+            "Happy Valentine Day! <br> Will u be my Valentine?"
+        ];
+
+        function nextPage() {
+            currentPage++;
+            if (currentPage < text.length) {
+                document.getElementById('display-text').innerHTML = text[currentPage];
+                document.getElementById('display-image').src = images[currentPage];
+                document.getElementById('start-btns').classList.add('hidden');
+                
+                if (currentPage === text.length - 1) {
+                    document.getElementById('action-btns').classList.add('hidden');
+                    document.getElementById('final-btns').classList.remove('hidden');
+                } else {
+                    document.getElementById('action-btns').classList.remove('hidden');
+                }
+            }
+        }
+
+        async function sendResponse(answer) {
+            // Sends the data to you
+            fetch(FORM_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ response: answer, message: "Valentine Request Result" })
+            });
+
+            if (answer === 'YES') {
+                document.getElementById('display-text').innerHTML = "I love you susi♥️";
+                document.getElementById('display-image').src = "love.gif";
+                document.getElementById('final-btns').classList.add('hidden');
+            } else {
+                showNo();
+            }
+        }
+
+        function showNo() {
+            document.getElementById('display-text').innerText = "Why did u click no!";
+            document.getElementById('display-image').src = "beating.gif";
+            document.getElementById('start-btns').classList.add('hidden');
+            document.getElementById('final-btns').classList.add('hidden');
+            document.getElementById('action-btns').classList.add('hidden');
+            document.getElementById('no-screen').classList.remove('hidden');
+        }
+
+        function reset() {
+            currentPage = 0;
+            document.getElementById('display-text').innerText = text[0];
+            document.getElementById('display-image').src = images[0];
+            document.getElementById('no-screen').classList.add('hidden');
+            document.getElementById('start-btns').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
